@@ -38,6 +38,15 @@ public final class PushPortUnityBridge {
             if (profileBridge != null) {
                 try {
                     JSONObject profile = new JSONObject((String) profileBridge.invoke(null, activity));
+                    JSONObject parameters = profile.optJSONObject("parameters");
+                    org.json.JSONArray entries = new org.json.JSONArray();
+                    if (parameters != null) {
+                        for (int i = 1; i <= 5; i++) {
+                            String key = Integer.toString(i);
+                            if (parameters.has(key)) entries.put(new JSONObject().put("key", key).put("value", parameters.getString(key)));
+                        }
+                    }
+                    profile.put("parameterEntries", entries);
                     result.put("appProfile", profile);
                     result.put("profileChecked", profile.optBoolean("ready"));
                 } catch (ReflectiveOperationException error) {

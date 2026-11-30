@@ -13,6 +13,23 @@ namespace PushPort.Unity
         public string id = "default";
         public string name = "Основной";
         public string value = "";
+        [SerializeField] private PushPortProfileParameter[] parameterEntries;
+
+        /// <summary>Returns the string for a configured slot (1–5), or null when absent.</summary>
+        public string GetParameter(string key)
+        {
+            if (parameterEntries != null)
+                foreach (var entry in parameterEntries)
+                    if (entry != null && entry.key == key) return entry.value;
+            return null;
+        }
+    }
+
+    [Serializable]
+    internal sealed class PushPortProfileParameter
+    {
+        public string key;
+        public string value;
     }
 
     [Serializable]

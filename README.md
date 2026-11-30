@@ -1,5 +1,7 @@
 # PushPort for Unity
 
+**Source version 0.2.0** adds [profile parameters](#profile-parameters-020). Published installation examples below use 0.1.1.
+
 The Unity package connects the existing PushPort Android and Apple SDKs to C#. It targets Unity 6.3 LTS and mobile builds.
 
 1. Open **Window → Package Manager → + → Install package from git URL** and enter `https://github.com/IamFromUA/PushPortLibraryUnity.git#0.1.1`. For a local checkout, select **Install package from disk** and choose `package.json`.
@@ -51,3 +53,7 @@ If collection requires consent, enable **Require consent before collection** in 
 Android uses the native SDK for the picture, large icon and bundled status-bar icon. Typical iOS notifications show the app icon. The iOS exporter enables Push Notifications, embeds a notification service extension and configures its shared App Group with the app. The default group is `group.<bundle-id>.pushport`. Both provisioning profiles must include it. Set an existing group in **iOS App Group** if required. If a host already has a service extension, disable **Configure iOS notification extension**, integrate `PushPortNotificationService` there and configure the same App Group and `PushPortAppGroup` entry in both targets.
 
 A tap opens the game or its public HTTPS destination. The SDK records the tap and the navigation result separately. The iOS extension queues background receipt and image events for the main app's next synchronization. A text alert can still be delivered when its image fails to load.
+
+### Profile parameters (0.2.0)
+
+Each profile can carry up to five optional public strings, keyed by `1` through `5`. Read a slot with `profile.GetParameter("1")`. A missing slot has no value. Parameters follow the selected profile, including the cached offline result.

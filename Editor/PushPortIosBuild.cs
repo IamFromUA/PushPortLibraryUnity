@@ -43,7 +43,7 @@ namespace PushPort.Unity.Editor
             project.ReadFromFile(projectPath);
             var framework = project.GetUnityFrameworkTargetGuid();
             var packageId = project.AddRemotePackageReferenceAtVersion(
-                "https://github.com/IamFromUA/PushPortLibraryApple.git", "0.1.1");
+                "https://github.com/IamFromUA/PushPortLibraryApple.git", "0.2.0");
             project.AddRemotePackageFrameworkToProject(framework, "PushPort", packageId, false);
 
             var package = PackageInfo.FindForAssembly(typeof(PushPortIosBuild).Assembly);

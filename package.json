@@ -1,6 +1,6 @@
 {
   "name": "com.pushport.unity",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "displayName": "PushPort",
   "description": "PushPort mobile push notifications for Unity games on Android and iOS.",
   "unity": "6000.3",

@@ -32,7 +32,7 @@ namespace PushPort.Unity.Editor
             if (!File.ReadAllText(gradle).Contains(ApplyScript))
                 File.AppendAllText(gradle, "\n" + ApplyScript + "\n");
             File.WriteAllText(Path.Combine(path, "pushport-unity.gradle"),
-                "dependencies { implementation 'dev.pushport:android-sdk:0.1.1' }\n" +
+                "dependencies { implementation 'dev.pushport:android-sdk:0.2.0' }\n" +
                 "android { defaultConfig { consumerProguardFiles 'pushport-unity.pro' } }\n");
             File.WriteAllText(Path.Combine(path, "pushport-unity.pro"),
                 "-keep class dev.pushport.unity.PushPortUnityBridge { public static *; }\n");

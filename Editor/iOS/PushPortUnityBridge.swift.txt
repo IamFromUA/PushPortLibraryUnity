@@ -67,7 +67,11 @@ private enum UnityBridge {
         values["locale"] = current?.locale
         if let current, let data = try? JSONEncoder().encode(current),
            let native = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
-            values["appProfile"] = native["appProfile"]
+            if var profile = native["appProfile"] as? [String: Any] {
+                let parameters = profile["parameters"] as? [String: String] ?? [:]
+                profile["parameterEntries"] = parameters.map { ["key": $0.key, "value": $0.value] }
+                values["appProfile"] = profile
+            }
             values["profileChecked"] = native["profileChecked"] ?? (native["appProfile"] == nil)
         }
         values["userId"] = sdk.user?.userId
