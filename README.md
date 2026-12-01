@@ -1,10 +1,10 @@
 # PushPort for Unity
 
-**Source version 0.2.0** adds [profile parameters](#profile-parameters-020). Published installation examples below use 0.1.1.
+**Version 0.2.0** adds [named profile parameters](#profile-parameters-020).
 
 The Unity package connects the existing PushPort Android and Apple SDKs to C#. It targets Unity 6.3 LTS and mobile builds.
 
-1. Open **Window → Package Manager → + → Install package from git URL** and enter `https://github.com/IamFromUA/PushPortLibraryUnity.git#0.1.1`. For a local checkout, select **Install package from disk** and choose `package.json`.
+1. Open **Window → Package Manager → + → Install package from git URL** and enter `https://github.com/IamFromUA/PushPortLibraryUnity.git#0.2.0`. For a local checkout, select **Install package from disk** and choose `package.json`.
 2. Open **Edit → Project Settings → PushPort** and enter the App ID from the PushPort console.
 3. Enable Android (Firebase) and/or iOS (APNs) for that app in PushPort. On Android use compile SDK 36 or later and include `google()` and `mavenCentral()` in Gradle repositories. On iOS set deployment target 15 or later, select the signing Team and enable automatic signing or supply profiles for both the app and its extension. Enable **Use APNs sandbox** for development provisioning. Disable it for TestFlight and App Store.
 4. Call `PushPortClient.RequestPermission()` from your own notification prompt or button.
@@ -17,7 +17,7 @@ PushPortClient.SetTag("level", "10");
 var status = PushPortClient.GetStatus();
 ```
 
-For an Android development build, set `PUSHPORT_UNITY_LOCAL_ANDROID_REPOSITORY` to the absolute directory of a local Maven repository containing `dev.pushport:android-sdk:0.1.1` before starting Unity. The generated Gradle project resolves this module exclusively from that repository when the variable is set.
+For an Android development build, set `PUSHPORT_UNITY_LOCAL_ANDROID_REPOSITORY` to the absolute directory of a local Maven repository containing `dev.pushport:android-sdk:0.2.0` before starting Unity. The generated Gradle project resolves this module exclusively from that repository when the variable is set.
 
 For an iOS development build with an unreleased Apple SDK, set `PUSHPORT_UNITY_LOCAL_APPLE_PACKAGE` to the absolute path of the `PushPortLibraryApple` checkout before exporting. Open the generated `PushPortLocal.xcworkspace` or pass it to `xcodebuild -workspace`. The game and Notification Service Extension then use the same local package. For a build with the published SDK, open the standard Unity project.
 
