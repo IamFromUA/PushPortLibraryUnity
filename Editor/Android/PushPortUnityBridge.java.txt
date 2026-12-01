@@ -41,9 +41,10 @@ public final class PushPortUnityBridge {
                     JSONObject parameters = profile.optJSONObject("parameters");
                     org.json.JSONArray entries = new org.json.JSONArray();
                     if (parameters != null) {
-                        for (int i = 1; i <= 5; i++) {
-                            String key = Integer.toString(i);
-                            if (parameters.has(key)) entries.put(new JSONObject().put("key", key).put("value", parameters.getString(key)));
+                        java.util.Iterator<String> names = parameters.keys();
+                        while (names.hasNext()) {
+                            String key = names.next();
+                            entries.put(new JSONObject().put("key", key).put("value", parameters.getString(key)));
                         }
                     }
                     profile.put("parameterEntries", entries);

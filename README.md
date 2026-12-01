@@ -56,4 +56,4 @@ A tap opens the game or its public HTTPS destination. The SDK records the tap an
 
 ### Profile parameters (0.2.0)
 
-Each profile can carry up to five optional public strings, keyed by `1` through `5`. Read a slot with `profile.GetParameter("1")`. A missing slot has no value. Parameters follow the selected profile, including the cached offline result.
+Each profile can carry up to five optional public strings. Names are case-sensitive and use ASCII letters, digits, hyphens and underscores. Names and values support up to 1000 characters. Values may contain Unicode, whitespace or an empty string. Read a value with `profile.GetParameter("Theme_ID")`. Parameters follow the selected profile, including the cached offline result.
